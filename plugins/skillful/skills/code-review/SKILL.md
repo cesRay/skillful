@@ -130,6 +130,8 @@ Keep the report short. A reviewer reads it in one minute. Write it in plain Engl
 - Do not report what you checked and found fine. Do not list every file or line when one example and a count is enough ("13 comments, for example `lib/runs.ts:728`").
 - **Open with a summary that acknowledges the work**, two or three sentences. Say what the PR adds or changes and what it improves, in concrete terms. Then say which areas the changes are about. Example: "This PR adds a generic button component to the `components/ui` catalog, which gives a cleaner pattern than the old per-page buttons. I would like to suggest some changes about code quality and file structure." With no changes, end the summary with "I have no changes to suggest." No generic praise ("great work"), and do not restate the whole PR description.
 - Do not explain your reasoning.
+- **Suggest, do not order.** The author must feel free to discuss or disagree. Write each change as a suggestion with its reason: "I suggest…", "Could we…", "What do you think about…", "One option is…". Do not open with a bare command ("Cut this", "Add that", "Remove…"). Where the author may know something you do not (a decision on the ticket, a reason for the choice), ask instead of assuming. Stay clear about what blocks the merge: the tag says it, so the sentence does not need to push.
+- **End with an open invitation** of one sentence, for example: "If you see any of these differently, reply on the thread and we can discuss it."
 - Short sentences, one idea each. Common words ("use", not "utilise"). No idioms, slang or jokes.
 - Omit any section that has nothing to say.
 - **The user is the author of their own ticket comments.** Find their login (`gh api user -q .login`). When a point comes from a comment they wrote, write in the first person with the comment's link: "I mentioned in [this comment](<url>) …", never their name ("César asked …"). Get the link from `gh api repos/<owner>/<repo>/issues/<n>/comments --jq '.[] | "\(.user.login) \(.html_url)"'`.
@@ -144,8 +146,10 @@ Keep the report short. A reviewer reads it in one minute. Write it in plain Engl
 <Summary: two or three sentences that acknowledge the work, then name the areas of the suggested changes.>
 
 ### Suggested changes:
-1. **[Required · <category>]** <What is wrong and what to do, in one or two sentences, with `path/file.ts:42`.>
+1. **[Before merge · <category>]** <What you noticed, why it matters and what you suggest, in one or two sentences, with `path/file.ts:42`.>
 2. **[Optional · <category>]** <...>
+
+<One-sentence invitation to discuss.>
 
 ### Notes
 - **Acceptance criteria:** <n> of <m> met. <Name only the ones that are partial, not met or cannot be verified, in one line.>
@@ -158,7 +162,7 @@ Keep the report short. A reviewer reads it in one minute. Write it in plain Engl
 **Verdict.**
 
 - **APPROVED**: no blockers. Optional changes can still be listed.
-- **CHANGES REQUESTED**: at least one blocker. Every blocker is a **[Required]** change. Every suggestion is **[Optional]**.
+- **CHANGES REQUESTED**: at least one blocker. Every blocker is a **[Before merge]** change. Every suggestion is **[Optional]**.
 
 **Reason.** Give each change one category, and list every category in the report once, required ones first. Omit the line when there are no changes. Use these categories:
 
@@ -185,12 +189,12 @@ Do this step only when the review is for a PR. Post one GitHub review that holds
 
 - **Body:** the report from Step 4.
 - **Verdict:** `REQUEST_CHANGES` for CHANGES REQUESTED, `APPROVE` for APPROVED. If GitHub refuses the event (for example, the user is the PR author), post with `COMMENT` and keep the verdict line in the body.
-- **In-code comments:** add one when a change points to a line inside the diff. Put it on that line (a line in the new file, `side: RIGHT`), and start it with the same tag as the change, for example `[Required · Comment rules]`. Keep it to one or two sentences. GitHub accepts only lines inside a diff hunk. When the problem is on a line outside the hunks, put the comment on the nearest changed line that causes it, and name the real line. When one problem repeats on many lines, comment on one line and give the count. Do not add an in-code comment for a change that is not about a specific line (a missing test, an acceptance criterion).
+- **In-code comments:** add one when a change points to a line inside the diff. Put it on that line (a line in the new file, `side: RIGHT`), and start it with the same tag as the change, for example `[Before merge · Comment rules]`. Use the same suggesting tone. Keep it to one or two sentences. GitHub accepts only lines inside a diff hunk. When the problem is on a line outside the hunks, put the comment on the nearest changed line that causes it, and name the real line. When one problem repeats on many lines, comment on one line and give the count. Do not add an in-code comment for a change that is not about a specific line (a missing test, an acceptance criterion).
 
 ```bash
 gh api repos/<owner>/<repo>/pulls/<n>/reviews --method POST --input review.json
 # review.json: {"commit_id": "<head sha>", "event": "REQUEST_CHANGES", "body": "<report>",
-#   "comments": [{"path": "lib/runs.ts", "line": 728, "side": "RIGHT", "body": "**[Required · Comment rules]** ..."}]}
+#   "comments": [{"path": "lib/runs.ts", "line": 728, "side": "RIGHT", "body": "**[Before merge · Comment rules]** ..."}]}
 ```
 
 Get the head SHA with `gh pr view <n> --json headRefOid -q .headRefOid`. Write `review.json` in a temporary directory. After posting, give the user the review link.
