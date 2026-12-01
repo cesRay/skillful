@@ -11,7 +11,7 @@ Review the code that one ticket introduces. The codebase is legacy or vibe-coded
 
 - **Review the diff, not the codebase.** Existing code is the baseline. Do not ask for refactors outside the ticket scope. Flag existing code only when the change makes it worse.
 - **Few findings, each actionable.** Every finding names a file and line, says what is wrong, and says what to do. If a finding has no clear fix, drop it.
-- **Two severities only.** A **blocker** must be fixed before merge. A **suggestion** is optional. When in doubt, it is a suggestion.
+- **Two severities only.** A **blocker** must be fixed before merge. A **suggestion** is optional: a matter of taste, a small polish or a nitpick that leaves the code correct either way. When in doubt about taste, it is a suggestion. When you can show that something behaves wrongly, it is a blocker, however small.
 - **Match the surrounding style.** Do not impose patterns the project does not use (layers, abstractions, test frameworks, lint rules).
 - **Do not change code.** Do not edit code or push. When the review is for a PR, post it on the PR (Step 5). Otherwise, post nothing on GitHub unless the user asks.
 
@@ -101,7 +101,7 @@ Read each changed line and ask what input or state makes it behave wrongly. Trac
 - Data: queries that miss a filter (tenant, user, soft delete), migrations that break existing rows, writes that are not atomic when they must be.
 - Security: unvalidated input reaching a query, a shell command or HTML; secrets in code; a missing permission check on a new endpoint or action.
 
-A bug is a **blocker** only when you can name the input or steps that trigger it. If you suspect a bug but cannot show how to trigger it, write it as a suggestion and state what to check.
+A bug is a **blocker** when you can name the input or steps that trigger it, even if its effect is small. Never list a bug you can trigger as optional. If you suspect a bug but cannot show how to trigger it, do not call it a bug: ask the author to check it, as a suggestion, and state what to check.
 
 ### 6. Tests
 
@@ -161,7 +161,7 @@ Keep the report short. A reviewer reads it in one minute. Write it in plain Engl
 
 **Verdict.**
 
-- **APPROVED**: no blockers. Optional changes can still be listed.
+- **APPROVED**: no blockers. Optional changes can still be listed, but only taste, polish and nitpicks. An approval never lists a bug, a missing test or an unmet AC.
 - **CHANGES REQUESTED**: at least one blocker. Every blocker is a **[Before merge]** change. Every suggestion is **[Optional]**.
 
 **Reason.** Give each change one category, and list every category in the report once, required ones first. Omit the line when there are no changes. Use these categories:
@@ -170,7 +170,7 @@ Keep the report short. A reviewer reads it in one minute. Write it in plain Engl
 - **Comment rules**: a comment that breaks a rule in area 2.
 - **Acceptance criteria unmet**: an AC that is partial or not met (area 3).
 - **Missing error handling**: area 4.
-- **Bug found**: area 5, except security.
+- **Bug found**: area 5, except security. A change in this category is always **[Before merge]**.
 - **Security**: unvalidated input, secrets, a missing permission check.
 - **Performance**: slow or repeated work the change adds.
 - **Missing or failing tests**: area 6.
