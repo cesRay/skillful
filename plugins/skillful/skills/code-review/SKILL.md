@@ -56,14 +56,14 @@ Check the added and changed lines for:
 
 A comment is allowed only when it explains what the code cannot say by itself: complex logic, a non-obvious reason, a workaround. Flag every added comment that breaks one of these rules:
 
-- **Two lines maximum.** A longer comment is a **blocker**: an essay above a function, a block that retells the design, a paragraph of numbers the tests already hold. Ask to cut it to the one non-obvious reason, or move the detail to the PR description or the ticket. Report them together with a count ("6 comments over two lines, the longest is 7 lines at `vitest.config.ts:12`").
+- **Five lines maximum.** A longer comment is a **blocker**: an essay above a function, a block that retells the design, a paragraph of numbers the tests already hold. Ask to cut it to the non-obvious reason, or move the detail to the PR description or the ticket. Report them together with a count ("3 comments over five lines, the longest is 12 lines at `vitest.config.ts:12`").
 - **Tracker references are light.** An issue or PR number (`#123`, `GH-123`), a GitHub URL or a commit SHA in a comment is a **suggestion**, never a blocker. Mention it once for the whole PR, not per line. Do not flag it at all when the file already uses that style, or when it is in a test name rather than a comment.
 - **No pointers instead of reasons** ("see docs", "per the spec", "as discussed in the ticket"). The comment must say the reason itself. Suggestion.
 - **No narration** of what the next line obviously does ("increment counter", "call the API").
 - **No change history** ("added for the new flow", "fixed bug", "changed by X"). Git records this.
 - **No commented-out code.**
 
-Find long comments first: look for runs of three or more added comment lines in a row (`//`, `#`, `/* */`, docstrings). Check each by hand. A licence header or a generated file is not a violation.
+Find long comments first: look for runs of six or more added comment lines in a row (`//`, `#`, `/* */`, docstrings). Check each by hand. A licence header or a generated file is not a violation.
 
 ### 3. Acceptance criteria
 
