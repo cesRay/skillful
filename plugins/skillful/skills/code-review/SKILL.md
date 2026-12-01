@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Reviews the changes for one ticket in a fast-moving, legacy or vibe-coded codebase. Checks that the new code is clean and readable, that comments are short and free of tracker references, that every acceptance criterion of the ticket is met, that fallbacks and error handling exist where needed, that the change introduces no bugs, and that tests cover it when the project already has a test tool. Use when the user asks to review a ticket, a PR or a branch against its ticket, for example "review ticket #123", "code review this PR", "does this branch meet the AC".
+description: Reviews the changes for one ticket in a fast-moving, legacy or vibe-coded codebase. Checks that the new code is clean and readable, that comments are short, that every acceptance criterion of the ticket is met, that fallbacks and error handling exist where needed, that the change introduces no bugs, and that tests cover it when the project already has a test tool. Use when the user asks to review a ticket, a PR or a branch against its ticket, for example "review ticket #123", "code review this PR", "does this branch meet the AC".
 ---
 
 # Code Review
@@ -56,20 +56,14 @@ Check the added and changed lines for:
 
 A comment is allowed only when it explains what the code cannot say by itself: complex logic, a non-obvious reason, a workaround. Flag every added comment that breaks one of these rules:
 
-- **Two lines maximum.**
-- **No GitHub references.** No issue or PR numbers (`#123`, `GH-123`, `PR 45`), no GitHub URLs, no commit SHAs, no resource IDs. This is a **blocker**.
-- **No references to documentation or tickets** ("see docs", "per the spec", "as discussed in the ticket", links to Notion, Jira or Confluence).
+- **Two lines maximum.** A longer comment is a **blocker**: an essay above a function, a block that retells the design, a paragraph of numbers the tests already hold. Ask to cut it to the one non-obvious reason, or move the detail to the PR description or the ticket. Report them together with a count ("6 comments over two lines, the longest is 7 lines at `vitest.config.ts:12`").
+- **Tracker references are light.** An issue or PR number (`#123`, `GH-123`), a GitHub URL or a commit SHA in a comment is a **suggestion**, never a blocker. Mention it once for the whole PR, not per line. Do not flag it at all when the file already uses that style, or when it is in a test name rather than a comment.
+- **No pointers instead of reasons** ("see docs", "per the spec", "as discussed in the ticket"). The comment must say the reason itself. Suggestion.
 - **No narration** of what the next line obviously does ("increment counter", "call the API").
 - **No change history** ("added for the new flow", "fixed bug", "changed by X"). Git records this.
 - **No commented-out code.**
 
-Scan the added lines for tracker references before you read them one by one:
-
-```bash
-git diff $(git merge-base HEAD origin/<default>) | grep -nE '^\+.*((#|GH-|PR ?)[0-9]+|github\.com|/issues/|/pull/|\b[0-9a-f]{7,40}\b)'
-```
-
-Check each match by hand. A hex colour or a hash in test data is not a violation.
+Find long comments first: look for runs of three or more added comment lines in a row (`//`, `#`, `/* */`, docstrings). Check each by hand. A licence header or a generated file is not a violation.
 
 ### 3. Acceptance criteria
 
@@ -130,11 +124,12 @@ First, find out whether the project already has a test tool:
 
 Keep the report short. A reviewer reads it in one minute. Write it in plain English for an international team: most readers are not native English speakers.
 
-- **Under 250 words in total.** Count before you send.
+- **Under 300 words in total**, summary included. Count before you send.
 - **Each change is one or two sentences:** the problem, its effect, the fix. Put the file and line in the change itself, not in a separate note.
 - **Notes are at most four bullets, one line each.** Acceptance criteria and tests are two of them. Add another note only when a developer needs it to act on a change.
 - Do not report what you checked and found fine. Do not list every file or line when one example and a count is enough ("13 comments, for example `lib/runs.ts:728`").
-- Do not explain your reasoning, restate the PR description, or praise the code.
+- **Open with a summary that acknowledges the work**, two or three sentences. Say what the PR adds or changes and what it improves, in concrete terms. Then say which areas the changes are about. Example: "This PR adds a generic button component to the `components/ui` catalog, which gives a cleaner pattern than the old per-page buttons. I would like to suggest some changes about code quality and file structure." With no changes, end the summary with "I have no changes to suggest." No generic praise ("great work"), and do not restate the whole PR description.
+- Do not explain your reasoning.
 - Short sentences, one idea each. Common words ("use", not "utilise"). No idioms, slang or jokes.
 - Omit any section that has nothing to say.
 - **The user is the author of their own ticket comments.** Find their login (`gh api user -q .login`). When a point comes from a comment they wrote, write in the first person with the comment's link: "I mentioned in [this comment](<url>) …", never their name ("César asked …"). Get the link from `gh api repos/<owner>/<repo>/issues/<n>/comments --jq '.[] | "\(.user.login) \(.html_url)"'`.
@@ -146,7 +141,9 @@ Keep the report short. A reviewer reads it in one minute. Write it in plain Engl
 **Risk:** LOW | MEDIUM | HIGH
 **Reason:** <one or more categories, for example: Comment rules, Bug found>
 
-### Changes
+<Summary: two or three sentences that acknowledge the work, then name the areas of the suggested changes.>
+
+### Suggested changes:
 1. **[Required · <category>]** <What is wrong and what to do, in one or two sentences, with `path/file.ts:42`.>
 2. **[Optional · <category>]** <...>
 
