@@ -6,7 +6,7 @@ A Claude Code marketplace with a suite of reusable skills for use across multipl
 
 | Skill | Description |
 |-------|-------------|
-| `code-review` | Reviews the changes for one ticket in a fast-moving, legacy or vibe-coded codebase: code hygiene, comments, acceptance criteria, error handling, bugs and tests. |
+| `code-review` | Reviews the changes for one ticket in a fast-moving codebase, aiming at zero new tech debt: code hygiene, comments, acceptance criteria, error handling, bugs, tests and debt markers. Writes colleague-to-colleague reviews and shows a draft before posting. |
 
 ## Structure
 
